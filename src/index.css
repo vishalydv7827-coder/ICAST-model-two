@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --forest-slate: #1e3a2f;
+    --forest-slate-hover: #162c23;
+    --muted-moss: #4d7c0f;
+    --bg-canvas: #f6f8f6;
+    --border-sage: #dde3dd;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Domain-Specific Technical Track Card Micro-Animations (60fps GPU-friendly)
+   ========================================================================== */
+
+/* Track 01: Electrical Sensors — Oscilloscope wave & HV surge flicker */
+@keyframes osc-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hv-flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  18% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+
+  26% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  34% {
+    opacity: 0.55;
+  }
+
+  44% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  72% {
+    opacity: 0.85;
+  }
+}
+
+.group:hover .anim-osc-wave {
+  animation: osc-scroll 1.8s linear infinite;
+}
+
+.group:hover .anim-hv-flicker {
+  animation: hv-flicker 1.2s ease-in-out infinite;
+}
+
+/* Track 02: Optical Sensors — Full-card glossy laser refraction sweep & emitting light rays */
+@keyframes laser-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(340%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ray-emit {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.group:hover .anim-laser-sweep {
+  animation: laser-sweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.group:hover .anim-ray-emit {
+  animation: ray-emit 1.3s ease-in-out infinite;
+}
+
+/* Track 03: Quantum Sensors — Smooth centered 2D orbital spin & subtle corner particles */
+@keyframes orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes quantum-drift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate3d(2px, -4px, 0) scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+.anim-orbit-base {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  animation: orbit-spin 18s linear infinite;
+}
+
+/* Nested boost wrapper prevents phase-jump when gently accelerating on hover */
+.anim-orbit-boost {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+}
+
+.group:hover .anim-orbit-boost {
+  animation: orbit-spin 8s linear infinite;
+}
+
+.group:hover .anim-quantum-particle {
+  animation: quantum-drift 2.8s ease-in-out infinite;
+}
+
+/* Track 04: Cyber Systems — Concentric sonar pulse & sequential data packet pins */
+@keyframes sonar-ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes pin-packet {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.group:hover .anim-sonar-ring {
+  transform-origin: center;
+  animation: sonar-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.group:hover .anim-sonar-ring-delay {
+  transform-origin: center;
+  animation: sonar-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+.group:hover .anim-pin-packet {
+  animation: pin-packet 1.2s ease-in-out infinite;
+}
+
+/* Track 05: Industry 4.0 / 5.0 — Telemetry scanline, interlocking gears & rising exhaust */
+@keyframes telemetry-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 3px, 0) scale(0.75);
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate3d(3px, -9px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.group:hover .anim-telemetry-scan {
+  animation: telemetry-scan 2.1s linear infinite;
+}
+
+.group:hover .anim-gear-cw {
+  animation: orbit-spin 2.6s linear infinite;
+}
+
+.group:hover .anim-gear-ccw {
+  animation: orbit-spin 2.6s linear infinite reverse;
+}
+
+.group:hover .anim-smoke-1 {
+  animation: smoke-rise 1.6s ease-out infinite;
+}
+
+.group:hover .anim-smoke-2 {
+  animation: smoke-rise 1.6s ease-out 0.6s infinite;
+}
+
+/* Track 07: Biosensors — Animated ECG divider trace & lub-dub heartbeat icon */
+@keyframes ecg-draw {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.3;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -320;
+    opacity: 0.3;
+  }
+}
+
+@keyframes lub-dub {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.18);
+  }
+
+  28% {
+    transform: scale(1.02);
+  }
+
+  42% {
+    transform: scale(1.13);
+  }
+
+  62% {
+    transform: scale(1);
+  }
+}
+
+.ecg-trace-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+
+.group:hover .anim-ecg-trace {
+  animation: ecg-draw 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.group:hover .anim-lub-dub {
+  transform-origin: center;
+  animation: lub-dub 1.25s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   3D Mechanical Split-Flap Countdown & Desk Calendar Animations
+   ========================================================================== */
+.split-flap-stage {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+@keyframes split-flap-top-fold {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes split-flap-bottom-unfold {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes split-flap-top-shade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes split-flap-bottom-shade {
+  0% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-split-flap-top {
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  animation: split-flap-top-fold 0.225s cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+.anim-split-flap-top-shade {
+  animation: split-flap-top-shade 0.225s cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+.anim-split-flap-bottom {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  animation: split-flap-bottom-unfold 0.225s cubic-bezier(0.15, 0.45, 0.28, 1) 0.225s both;
+}
+
+.anim-split-flap-bottom-shade {
+  animation: split-flap-bottom-shade 0.225s cubic-bezier(0.15, 0.45, 0.28, 1) 0.225s both;
+}
