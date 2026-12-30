@@ -21,9 +21,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
   return (
     <footer className="bg-white dark:bg-black text-[#475569] dark:text-slate-300 border-t border-[#DDE3DD] dark:border-neutral-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        {/* Brand, Venue Address & Quick Contact Icons */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="max-w-md">
+        {/* Brand, Venue Address, CMT Acknowledgment & Quick Contact Icons */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 lg:gap-12">
+          <div className="md:max-w-[260px] lg:max-w-sm">
             <a
               href="/#home"
               onClick={(e) => handleLink(e, '#home')}
@@ -47,6 +47,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
               <span>
                 IIMT University, Greater Noida Campus, Knowledge Park III, Greater Noida, Uttar Pradesh, India
               </span>
+            </p>
+          </div>
+
+          <div className="flex-1 max-w-md md:mx-auto">
+            <p className="text-[12px] sm:text-[13px] leading-[1.5] text-[#475569] dark:text-slate-300 text-left">
+              <strong className="font-bold">CMT ACKNOWLEDGMENT:</strong>{' '}
+              The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.
             </p>
           </div>
 
