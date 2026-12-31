@@ -25,7 +25,9 @@ function normalizePath(pathname: string): string {
 export function App() {
   const isUiVisible = useUserActivity(3000);
   const [currentPath, setCurrentPath] = useState<string>(() =>
-    normalizePath(window.location.pathname)
+    typeof window !== 'undefined'
+      ? normalizePath(window.location.pathname)
+      : '/'
   );
   const [selectedTrack, setSelectedTrack] = useState<TechnicalTrack | null>(null);
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
@@ -33,6 +35,7 @@ export function App() {
     undefined
   );
   const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
     try {
       return window.localStorage.getItem('icast-theme') === 'dark';
     } catch {

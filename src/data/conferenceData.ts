@@ -41,6 +41,15 @@ export interface PublicationSpec {
   iconName: 'ShieldCheck' | 'FileText' | 'BookOpen';
 }
 
+export interface FeaturedPatron {
+  id: string;
+  initials: string;
+  avatarUrl: string;
+  name: string;
+  role: string;
+  affiliation: string;
+}
+
 export interface VolumeEditor {
   id: string;
   initials: string;
@@ -264,6 +273,25 @@ export const PUBLICATION_SPECS: PublicationSpec[] = [
   },
 ];
 
+export const FEATURED_PATRONS: FeaturedPatron[] = [
+  {
+    id: 'patron-mayank',
+    initials: 'MA',
+    avatarUrl: '/images/committee/mayank-agrawal.jpg',
+    name: 'Dr. Mayank Agrawal',
+    role: 'Chief Patron',
+    affiliation: 'Pro Chancellor, IIMT University, Greater Noida Campus',
+  },
+  {
+    id: 'patron-ramasubramanian',
+    initials: 'CR',
+    avatarUrl: '/images/committee/c-ramasubramanian.jpg',
+    name: 'Dr. C. Ramasubramanian',
+    role: 'Patron',
+    affiliation: 'Pro Vice Chancellor, IIMT University, Greater Noida Campus',
+  },
+];
+
 export const VOLUME_EDITORS: VolumeEditor[] = [
   {
     id: 'editor-1',
@@ -363,57 +391,127 @@ export const IMPORTANT_DATES: ImportantDate[] = [
 
 export const PROGRAM_COMMITTEES: CommitteeGroup[] = [
   {
-    groupName: 'Volume Editorial Board',
+    groupName: 'Chief Patron',
+    members: [
+      {
+        name: 'Dr. Mayank Agrawal',
+        role: 'Chief Patron',
+        affiliation: 'Pro Chancellor, IIMT University, Greater Noida Campus',
+      },
+    ],
+  },
+  {
+    groupName: 'Patron(s)',
+    members: [
+      {
+        name: 'Dr. C. Ramasubramanian',
+        role: 'Patron',
+        affiliation: 'Pro Vice Chancellor, IIMT University, Greater Noida Campus',
+      },
+      {
+        name: 'Dr. Vikas Dhawan',
+        role: 'Patron',
+        affiliation: 'Director General, IIMT Group of Colleges',
+      },
+      {
+        name: 'Dr. Harshit Sinha',
+        role: 'Patron',
+        affiliation: 'Deputy Director General, IIMT Group of Colleges',
+      },
+    ],
+  },
+  {
+    groupName: 'Conference Chair',
     members: [
       {
         name: 'Dr. Gaurav Kumar Bharti',
-        role: 'Lead Volume Editor',
-        affiliation: 'Department of ASU (Full credentials pending verification)',
-      },
-      {
-        name: 'Dr. Vilas Dhavan',
-        role: 'Volume Co-Editor',
-        affiliation: 'Affiliation Pending Verification',
+        role: 'Conference Chair',
+        affiliation: 'Professor & Dean (R & D), IIMT University, Greater Noida Campus',
       },
     ],
   },
   {
-    groupName: 'Technical Societies & Host Leadership',
+    groupName: 'Conference Co-Chair',
     members: [
       {
-        name: 'IEEE Sensors Council Representative',
-        role: 'Technical Co-Sponsor Liaison',
-        affiliation: 'IEEE Sensors Council (Sponsoring Society)',
+        name: 'Dr. Saurabh Shrivastava',
+        role: 'Conference Co-Chair',
+        affiliation: 'Assistant Professor, Dept. of CSE, IIMT University, Greater Noida Campus',
       },
       {
-        name: 'IEEE Uttar Pradesh Section Executive',
-        role: 'Section Co-Organizer Representative',
-        affiliation: 'IEEE UP Section, Region 10',
-      },
-      {
-        name: 'School of Engineering & Technology',
-        role: 'Host Institutional Chair',
-        affiliation: 'IIMT University, Greater Noida, UP, India',
+        name: 'Dr. Gokulnath',
+        role: 'Conference Co-Chair',
+        affiliation: 'Professor, Dept. of CSE, IIMT University, Greater Noida Campus',
       },
     ],
   },
   {
-    groupName: 'Technical Track Coordination',
+    groupName: 'Secretary',
     members: [
       {
-        name: 'Tracks 01–03 Review Panel',
-        role: 'Electrical, Optical & Quantum Sensing',
-        affiliation: 'International Technical Program Committee',
+        name: 'Mr. Brajesh Raj',
+        role: 'Secretary',
+        affiliation: 'HoD, Department of Applied Science and Humanities, IIMT University, Greater Noida Campus',
       },
       {
-        name: 'Tracks 04–05 Review Panel',
-        role: 'Cyber Systems & Industry 4.0 / 5.0',
-        affiliation: 'International Technical Program Committee',
+        name: 'Mr. Uma Shankar Yadav',
+        role: 'Secretary',
+        affiliation: 'Assistant Professor, Dept. of CSE, IIMT University, Greater Noida Campus',
+      },
+    ],
+  },
+  {
+    groupName: 'Publication Chair',
+    members: [
+      {
+        name: 'Dr. Amrit Kumar Mishra',
+        role: 'Publication Chair',
+        affiliation: 'Assistant Professor, Dept. of ASH, IIMT University, Greater Noida Campus',
       },
       {
-        name: 'Tracks 06–07 Review Panel',
-        role: 'Simulation, Modelling & Biosensors',
-        affiliation: 'International Technical Program Committee',
+        name: 'Dr. Suryakant Yadav',
+        role: 'Publication Chair',
+        affiliation: 'Professor, Department of CSE, IIMT University, Greater Noida Campus',
+      },
+    ],
+  },
+  {
+    groupName: 'Hospitality Chair',
+    members: [
+      {
+        name: 'Dr. Rajkumar',
+        role: 'Hospitality Chair',
+        affiliation: 'Assistant Professor, Dept. of ASH, IIMT University, Greater Noida Campus',
+      },
+      {
+        name: 'Dr. Jaspinder Singh Bajaj',
+        role: 'Hospitality Chair',
+        affiliation: 'Associate Professor, Dept. of Computer Applications, Greater Noida Campus',
+      },
+      {
+        name: 'Dr. Archana Verma',
+        role: 'Hospitality Chair',
+        affiliation: 'Assistant Professor, Dept. of ASH, IIMT University, Greater Noida Campus',
+      },
+    ],
+  },
+  {
+    groupName: 'Sponsorship Chair',
+    members: [
+      {
+        name: 'Mr. Sohail Malik',
+        role: 'Sponsorship Chair',
+        affiliation: 'Assistant Professor, Dept. of ASH, IIMT University, Greater Noida Campus',
+      },
+      {
+        name: 'Dr. Diwakar Choudhary',
+        role: 'Sponsorship Chair',
+        affiliation: 'Professor, SCM, IIMT University, Greater Noida Campus',
+      },
+      {
+        name: 'Dr. Abhishek Singh',
+        role: 'Sponsorship Chair',
+        affiliation: 'Professor, SCM, IIMT University, Greater Noida Campus',
       },
     ],
   },

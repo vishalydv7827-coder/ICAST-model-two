@@ -31,14 +31,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
               aria-label="ICAST 2027 Home"
             >
               <img
-                src="/images/logo-light.webp"
-                alt="ICAST 2027 · IEEE Student Branch · IIMT University"
-                className="block dark:hidden h-11 sm:h-12 max-w-[230px] w-auto object-contain mix-blend-multiply"
-              />
-              <img
-                src="/images/logo-dark.webp"
-                alt="ICAST 2027 · IEEE Student Branch · IIMT University"
-                className="hidden dark:block h-11 sm:h-12 max-w-[230px] w-auto object-contain mix-blend-lighten contrast-125 brightness-105"
+                src="/images/icast-logo.jpg"
+                alt="ICAST 2027 · IIMT University Greater Noida Campus"
+                className="h-12 sm:h-14 max-w-[230px] w-auto object-contain mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-2 dark:py-1"
               />
             </a>
 
@@ -52,7 +47,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
 
           <div className="flex-1 max-w-md md:mx-auto">
             <p className="text-[12px] sm:text-[13px] leading-[1.5] text-[#475569] dark:text-slate-300 text-left">
-              <strong className="font-bold">CMT ACKNOWLEDGMENT:</strong>{' '}
               The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.
             </p>
           </div>

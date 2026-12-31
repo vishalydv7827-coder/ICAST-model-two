@@ -163,61 +163,64 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isVisible = true }) =>
         className="bg-white dark:bg-black border-b border-[#DDE3DD] dark:border-neutral-800"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-center gap-8 md:gap-10 py-12 md:py-14">
-            {/* Top Row: Standalone IEEE & IEEE Student Branch */}
-            <div className="flex flex-wrap items-center justify-center gap-10 md:gap-20">
-              {/* IEEE / IEEE Sensors Council Emblem */}
-              <svg
-                viewBox="0 0 132 44"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="IEEE Sensors Council"
-                className="h-16 md:h-20 lg:h-[84px] w-auto object-contain shrink-0"
-              >
-                <path
-                  d="M22 2L42 22L22 42L2 22L22 2Z"
-                  className="fill-[#00629B] dark:fill-white"
-                />
-                <path
-                  d="M22 9L25.2 15.5H23.1V31.5H20.9V15.5H18.8L22 9Z"
-                  className="fill-white dark:fill-black"
-                />
-                <path
-                  d="M15.2 21.8C13.6 23.6 15.8 26.8 22 26.8C28.2 26.8 30.4 23.6 28.8 21.8"
-                  className="stroke-white dark:stroke-black"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                />
-                <text
-                  x="50"
-                  y="31"
-                  className="fill-[#00629B] dark:fill-white"
-                  fontFamily="'Plus Jakarta Sans', Inter, sans-serif"
-                  fontSize="26"
-                  fontWeight="800"
-                  letterSpacing="1"
-                >
-                  IEEE
-                </text>
-              </svg>
-
-              {/* IEEE Student Branch / IEEE UP Section Logo */}
+          <div className="flex flex-col items-center justify-center gap-8 sm:gap-10 md:gap-12 py-10 md:py-12">
+            {/* Top Row: IEEE Student Branch & IIMT University */}
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-10 md:gap-16 lg:gap-20">
+              {/* IEEE Student Branch Logo */}
               <img
                 src="/images/ieee-student-branch-logo.jpg"
                 alt="IEEE Student Branch IIMT University Greater Noida Campus"
-                className="h-[72px] md:h-[88px] lg:h-[96px] max-w-full w-auto object-contain dark:bg-white dark:px-2.5 dark:py-1.5"
+                className="h-[72px] sm:h-[80px] md:h-[88px] lg:h-[96px] max-w-full w-auto object-contain shrink-0 mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-2.5 dark:py-1.5"
+              />
+
+              {/* IIMT University Logo */}
+              <img
+                src="/images/icast-logo.jpg"
+                alt="IIMT University Greater Noida Campus"
+                className="h-[72px] sm:h-[80px] md:h-[88px] lg:h-[96px] max-w-full w-auto object-contain shrink-0 mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-2.5 dark:py-1.5"
               />
             </div>
 
-            {/* Bottom Row: IIMT University Logo */}
+            {/* Bottom Row: COPAL Publishing Logo */}
             <div className="flex items-center justify-center w-full">
               <img
-                src="/images/iimt-logo.png"
-                alt="IIMT University"
-                className="h-[72px] md:h-[88px] lg:h-[96px] max-w-full w-auto object-contain dark:bg-white dark:px-2.5 dark:py-1.5"
+                src="/images/copal-publishing-logo.jpg"
+                alt="COPAL Publishing"
+                className="h-[64px] sm:h-[72px] md:h-[80px] lg:h-[88px] max-w-full w-auto object-contain shrink-0 mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-3 dark:py-2"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Separate Section: Technical Co-Sponsors (Single-Line Centered Row) */}
+      <section
+        aria-label="Technical Co-Sponsors"
+        className="bg-white dark:bg-black border-b border-[#DDE3DD] dark:border-neutral-800"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+          <h2 className="font-mono text-xs tracking-widest uppercase text-[#4D7C0F] dark:text-neutral-400 text-center mb-7 sm:mb-8">
+            Technical Co-Sponsors
+          </h2>
+
+          <div className="flex flex-col sm:flex-row sm:flex-nowrap items-center justify-center gap-8 sm:gap-8 md:gap-14 lg:gap-20">
+            <img
+              src="/images/prakash-bharati-logo.png"
+              alt="Prakash Bharati"
+              className="h-16 sm:h-14 md:h-20 lg:h-[84px] max-w-full w-auto object-contain shrink-0 dark:bg-white dark:px-2.5 dark:py-1.5"
+            />
+
+            <img
+              src="/images/ieee-photonics-up-logo.jpg"
+              alt="IEEE Photonics Society Uttar Pradesh"
+              className="h-14 sm:h-12 md:h-[68px] lg:h-[74px] max-w-full w-auto object-contain shrink-0 mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-3 dark:py-1.5"
+            />
+
+            <img
+              src="/images/ameya-engineering-logo.png"
+              alt="Ameya Engineering Solutions"
+              className="h-14 sm:h-12 md:h-[68px] lg:h-[74px] max-w-full w-auto object-contain shrink-0 mix-blend-multiply dark:mix-blend-normal dark:bg-white dark:px-3 dark:py-2"
+            />
           </div>
         </div>
       </section>

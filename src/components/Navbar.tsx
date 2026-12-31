@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'w-full max-w-7xl mt-0 px-6 lg:px-10 h-20 bg-transparent border border-transparent shadow-none text-white'
           }`}
       >
-        {/* Left: Theme-Synced Combined Logo Lockup + Hairline Divider */}
+        {/* Left: ICAST / IIMT University Logo + Hairline Divider */}
         <div className="flex items-center shrink-0">
           <a
             href="/#home"
@@ -166,17 +166,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex items-center shrink-0 focus:outline-none"
           >
             <img
-              src="/images/logo-light.webp"
-              alt="ICAST 2027 · IEEE Student Branch · IIMT University"
-              className={`block dark:hidden w-auto object-contain shrink-0 transition-all duration-300 ease-in-out ${effectiveScrolled
-                ? 'h-8 mix-blend-multiply'
-                : 'h-10 bg-white/95 px-1.5 py-0.5'
-                }`}
-            />
-            <img
-              src="/images/logo-dark.webp"
-              alt="ICAST 2027 · IEEE Student Branch · IIMT University"
-              className={`hidden dark:block w-auto object-contain shrink-0 mix-blend-lighten contrast-125 brightness-105 transition-all duration-300 ease-in-out ${effectiveScrolled ? 'h-8' : 'h-10'
+              src="/images/icast-logo.jpg"
+              alt="ICAST 2027 · IIMT University Greater Noida Campus"
+              className={`w-auto object-contain shrink-0 transition-all duration-300 ease-in-out ${effectiveScrolled
+                ? 'h-8 sm:h-9 mix-blend-multiply brightness-105 contrast-105 dark:mix-blend-normal dark:brightness-100 dark:contrast-100 dark:bg-white dark:px-1.5 dark:py-0.5'
+                : 'h-10 sm:h-11 bg-white/95 px-2 py-0.5'
                 }`}
             />
           </a>
